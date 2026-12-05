@@ -36,6 +36,8 @@ The wider project also includes local chat, Thai speech (TTH, deprecated), SVG g
 
 > **Project notice:** TER-AI is an indie project and may pause or close with little warning. Read the [project notice](PROJECT_NOTICE.md).
 
+> **AI assistant:** Developed with Wabi as main assistant since Dec 2026 (previously with Sesame).
+
 ## Deprecation notice
 
 **TTH (every version: Wayu-Paxa-TTS-Edge, the edge-tts fallback and TTH-MTL) is deprecated, with end of service on 2026-11-30. MuML (MuML 1.0 WA and MUML 1.0 HIQ), Temmo 1.0 and SANKPUP are deprecated, with end of service on 2027-01-10.**
