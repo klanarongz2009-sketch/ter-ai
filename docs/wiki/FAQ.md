@@ -4,7 +4,7 @@
 
 ### What is TER-AI?
 
-TER-AI is an open-source Thai-language AI toolkit. The current package is v0.18.3. Its primary component is a small, offline Thai intent router; the repository also contains separate chat, speech, graphics, and music tools. See the [README](../../README.md) for component scope and limitations.
+TER-AI is an open-source Thai-language AI toolkit. The current package is v0.19.0. Its primary component is a small, offline Thai intent router; the repository also contains separate chat, speech, graphics, and music tools. See the [README](../../README.md) for component scope and limitations.
 
 ### Does the intent router use a generative language model or need the network?
 

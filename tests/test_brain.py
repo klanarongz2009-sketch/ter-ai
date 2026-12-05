@@ -96,7 +96,7 @@ def test_no_source_numbers_can_come_from_general_knowledge():
 
 def test_no_source_current_project_facts_still_require_uncertainty():
     b, f = brain(json.dumps({'tool': 'none', 'input': '', 'topic': ''}),
-                 'TER-AI รุ่นล่าสุดคือ 0.18.0 ครับ', 'TER-AI รุ่นล่าสุดคือ 0.18.0 ครับ')
+                 'TER-AI รุ่นล่าสุดคือ 0.19.0 ครับ', 'TER-AI รุ่นล่าสุดคือ 0.19.0 ครับ')
     r = b.reply('ตอนนี้ TER-AI รุ่นล่าสุดคืออะไร')
     assert b.last['kind'] == 'no_source' and b.last['fallback']
     assert any('cannot verify' in p for p in b.last['problems'])
