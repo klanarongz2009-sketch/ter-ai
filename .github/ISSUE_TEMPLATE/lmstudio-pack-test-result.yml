@@ -1,0 +1,133 @@
+# SPDX-License-Identifier: LicenseRef-TER-AI-1.0
+name: LM Studio pack test result
+description: Report desktop test results for lmstudio-pack (LM Studio presets + OpenBot prompts).
+title: "[lmstudio-pack test] "
+labels: [lmstudio-pack, external-test]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Report a desktop test of `lmstudio-pack/` (TER-AI LM Studio presets v6, MIT License).
+
+        Status for testers: build-machine checks passed, but desktop testing has **not** been done by the maintainer yet. Your result is the first desktop evidence.
+
+        Before you open this: run `lmstudio-pack/desktop-check/DESKTOP_RUNBOOK_EN.md` on the desktop that runs LM Studio and OpenBot, then fill `lmstudio-pack/TEST_RESULTS_TEMPLATE_EN.md`. This form mirrors that template for GitHub.
+
+        Helper: [LM Studio pack tester guide](https://github.com/klanarongz2009-sketch/ter-ai/blob/main/docs/LMSTUDIO-PACK-TESTER-GUIDE.md) · Pack: https://github.com/klanarongz2009-sketch/ter-ai/tree/main/lmstudio-pack
+
+        **Never post API keys, tokens, chat IDs, phone numbers or other personal data.** Remove them from any log or screenshot before pasting.
+
+        Security problems: do not post them here. Report them privately at https://github.com/klanarongz2009-sketch/ter-ai/security/advisories/new
+  - type: input
+    id: os
+    attributes:
+      label: OS and version
+      description: For example macOS 15.2, Windows 11, Ubuntu 24.04.
+      placeholder: macOS 15.2
+    validations:
+      required: true
+  - type: input
+    id: lmstudio-version
+    attributes:
+      label: LM Studio version
+    validations:
+      required: true
+  - type: input
+    id: openbot-version
+    attributes:
+      label: OpenBot version
+    validations:
+      required: true
+  - type: input
+    id: pack-version
+    attributes:
+      label: Pack version and commit
+      description: The value in `lmstudio-pack/VERSION.txt` plus the repo commit or download date, for example v6, main at commit 0c9a5a4.
+      placeholder: v6, main at commit 0c9a5a4
+    validations:
+      required: true
+  - type: dropdown
+    id: checksum
+    attributes:
+      label: Checksum verification
+      description: Result of `sha256sum -c CHECKSUMS_SHA256.txt` inside `lmstudio-pack/` (macOS/Linux). On Windows, note the tool you used instead.
+      options:
+        - "24/24 OK"
+        - Fewer passed (paste the failing lines below)
+        - Not run (say why)
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: Local Server address (normally http://127.0.0.1:1234/v1), whether the Local Server was started, and the loaded model ID you copied from GET /v1/models.
+      placeholder: |
+        Local Server address: http://127.0.0.1:1234/v1
+        Local Server started: yes
+        Loaded model ID: (paste the exact id value from /v1/models)
+    validations:
+      required: true
+  - type: textarea
+    id: models
+    attributes:
+      label: Model files used
+      description: Per preset, the GGUF file name and whether it loaded. TERAI1 and TERAI11 share one Gemma 4 E2B GGUF; TERAI1SML and IntentRouter 0.5B share a Qwen2.5 0.5B GGUF; IntentRouter 2B uses the Gemma 4 E2B GGUF.
+      placeholder: |
+        TERAI1: (file name, loaded yes/no)
+        TERAI11: (file name, loaded yes/no)
+        TERAI1SML: (file name, loaded yes/no)
+        IntentRouter 0.5B: (file name, loaded yes/no)
+        IntentRouter 2B: (file name, loaded yes/no)
+    validations:
+      required: true
+  - type: textarea
+    id: endpoint
+    attributes:
+      label: Endpoint test
+      description: GET /v1/models result and POST /v1/chat/completions result from `desktop-check/test-endpoint.sh` or `test-endpoint.ps1`, pass or fail, with the raw output for failures.
+      placeholder: |
+        GET /v1/models lists loaded model (pass/fail):
+        POST /v1/chat/completions returns a completion (pass/fail):
+    validations:
+      required: true
+  - type: textarea
+    id: agents
+    attributes:
+      label: Agent tests
+      description: Per agent, the prompt file used, pass or fail, and a short summary of the observed answer. Pass criteria are in the runbook section 5; do not invent intent names for the routers.
+      placeholder: |
+        TERAI1 (openbot-terai1.md): pass/fail, answer summary
+        TERAI11 (openbot-terai11.md): pass/fail, answer summary
+        TERAI1SML (openbot-terai1sml.md): pass/fail, answer summary
+        IntentRouter 0.5B (openbot-intent-router-0.5b.md): pass/fail, answer summary
+        IntentRouter 2B (openbot-intent-router-2b.md): pass/fail, answer summary
+    validations:
+      required: true
+  - type: textarea
+    id: issues
+    attributes:
+      label: Issues found
+      description: Symptom, agent or preset, troubleshooting step tried, and result. Paste exact error text here, with secrets removed.
+      render: text
+    validations:
+      required: false
+  - type: textarea
+    id: overall
+    attributes:
+      label: Overall
+      description: All five presets appear in LM Studio? All five agent tests pass? Ready to use in OpenBot? Notes.
+      placeholder: |
+        All five presets appear in LM Studio (yes/no):
+        All five agent tests pass (yes/no):
+        Ready to use in OpenBot (yes/no):
+        Notes:
+    validations:
+      required: true
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Privacy check
+      options:
+        - label: I did not paste API keys, tokens, chat IDs or other personal data in this report.
+          required: true
