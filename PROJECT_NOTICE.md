@@ -4,7 +4,7 @@
 
 This is an advance notice. TER-AI is an indie project run by one person, so it can stop with little or no warning.
 
-Last updated: 2026-11-23 (latest release v0.19.0).
+Last updated: 2026-12-05 (latest release v0.19.0).
 
 ## Current state
 
@@ -13,7 +13,7 @@ Last updated: 2026-11-23 (latest release v0.19.0).
 - **Telegram bot [@Terai_F0_bot](https://t.me/Terai_F0_bot) (beta):** a Tagentic1 bot hosted by the maintainer. Public chats get a restricted mode: the shared knowledge file only, a few safe tools, rate limits, and no access to the maintainer's private files or to commands on the host machine. Anyone can also run their own bot with their own token ([setup guide](docs/TAGENTIC_TELEGRAM.md)).
 - **Knowledge-inbox and fact checking:** facts sent with `/add` go to `Knowledge-inbox.md` first. Tagentic1 uses a fact only after it is checked against a real source (by a fact-checking AI agent run for the maintainer) and moved to `Knowledge.md`. Secrets, phone numbers, card numbers and email addresses are refused. Checking can be delayed while the maintainer is away or the agent's free credits run out.
 - **Community and support bot:** questions, bug reports and ideas about the bot go to the [Tagentic telegram bot community](https://github.com/klanarongz2009-sketch/ter-ai/discussions/categories/tagentic-telegram-bot-community) on GitHub Discussions. The automated support bot Teemate may answer there first.
-- **Deprecated components:** TTH (every version, TTH-MTL included) reaches end of service on 2026-11-30, and MuML (MuML 1.0 WA and MUML 1.0 HIQ), Temmo 1.0 and SANKPUP on 2027-01-10, because TER-AI is a Thai-language AI suite built around the Terai models and Tagentic. They may be removed from `main` on or after their date; pin a release tagged earlier to keep them. Anyone's repositories (individuals or companies, e.g. Google or OpenAI; no endorsement or partnership implied) may continue or fine-tune any TTH version from the last release that includes it (v0.18.3 today); the code stays MIT, the Wayu-Paxa-TTS-Edge and OmniVoice weights stay CC-BY-NC under their owners (commercial users need other weights or the owner's permission), and TER-AI does not maintain those forks ([deprecation notice](README.md#deprecation-notice)).
+- **Deprecated components:** TTH (every version, TTH-MTL included) reaches end of service on 2026-11-30, and MuML (MuML 1.0 WA and MUML 1.0 HIQ), Temmo 1.0 and SANKPUP on 2027-01-10, because TER-AI is a Thai-language AI suite built around the Terai models and Tagentic. They may be removed from `main` on or after their date; pin a release tagged earlier to keep them. Anyone's repositories (individuals or companies, e.g. Google or OpenAI; no endorsement or partnership implied) may continue or fine-tune any TTH version from the last release that includes it (v0.19.0 today); the code stays MIT, the Wayu-Paxa-TTS-Edge and OmniVoice weights stay CC-BY-NC under their owners (commercial users need other weights or the owner's permission), and TER-AI does not maintain those forks ([deprecation notice](README.md#deprecation-notice)).
 - **Response times:** the maintainer is a boarding-school student and is often away for long periods (see [Maintainer availability and urgent reports](#maintainer-availability-and-urgent-reports)). The hosted bot and the automated replies can stop at any time.
 
 ## Why the project may pause or close
@@ -41,10 +41,10 @@ Last updated: 2026-11-23 (latest release v0.19.0).
 
 TER-AI has no budget. Everything it uses is free today, so a change in any free service can stop the project.
 
-- **Built with an AI agent on Sesame:** most of the work (code, model training, releases, the wiki and automatic issue replies) is done by an AI agent in the [Sesame](https://sesame.com) app. Sesame is free during its launch window and has said that a subscription is planned, with no plans or prices announced yet. Free use already has limits on agent work; when the limit is reached, work waits until it resets.
-- **If Sesame starts charging, or free agent credits become too small:** training, new releases, demo updates and automatic issue replies may slow down or stop. If the free limit becomes too small to keep the project going, the project may close. The reason will be stated here, with a link to Sesame's announcement.
+- **Built with an AI agent (Wabi):** most of the work (code, model training, releases, the wiki and automatic issue replies) is done by an AI agent in Wabi, the main assistant since Dec 2026 (previously with Sesame). Agent work has free limits; when the limit is reached, work waits until it resets.
+- **If free agent credits become too small:** training, new releases, demo updates and automatic issue replies may slow down or stop. If the free limit becomes too small to keep the project going, the project may close. The reason will be stated here.
 - **Other free services:** the repository, the demo site and the wiki are hosted free on GitHub (GitHub Pages), and optional model weights are downloaded from Hugging Face and other hosts. If their free terms change, the affected parts may stop working.
-- **Sources:** [Sesame](https://sesame.com) for the app, its plans and its limits. Check there for the latest information, because plans may change after this notice was written.
+- **Sources:** [Wabi](https://wabi.ai) for the assistant and its limits. Check there for the latest information, because plans may change after this notice was written.
 
 ## What happens when the project closes
 
