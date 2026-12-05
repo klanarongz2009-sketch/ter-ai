@@ -2,7 +2,7 @@
 
 [Thai version](README.th.md)
 
-**An offline Thai intent router in 1.1 MB: it reads one Thai or Thai-English message, fixes common typos, and returns one of 15 intents with a confidence score. CPU only, no runtime dependencies, no network.**
+**An offline Thai intent router in 1.1 MB: it reads one Thai or Thai-English message and returns one of 15 intents with a confidence score. CPU only, no runtime dependencies, no network. Typo correction is LLM-only via `route_with_llm()` (the former rule table has been removed).**
 
 [Try it in the browser](https://klanarongz2009-sketch.github.io/ter-ai/) · [Documentation index](docs/wiki/INDEX.md) · [Contributing](CONTRIBUTING.md) · [Good first issues](https://github.com/klanarongz2009-sketch/ter-ai/labels/good%20first%20issue) · [Project wiki on Wikova](https://wikova.com/wiki/EBGZvnu1)
 
@@ -630,7 +630,7 @@ Details, the full cutoff table and the list of files the removal deletes: [docs/
 
 ## How it works
 
-1. A normalizer fixes common Thai typos and speech-to-text errors (context rules, a guarded typo table, repeated-character collapse).
+1. Typo correction is LLM-only (`terai_router.intent_llm.correct_with_llm` / `route_with_llm`); `normalize()` only collapses repeated characters.
 2. Character n-gram features are read from the raw text, the normalized text and a phonetic skeleton.
 3. A small linear model with 8-bit weights scores the 15 intents and a softmax gives the confidence.
 
@@ -706,7 +706,7 @@ Copyright (c) 2026-2027 Klanarong Tammakatuek (klanarongz2009-sketch). Each part
 | Code (Python, JavaScript, web demo, scripts) | everything not listed below | MIT ([LICENSE](LICENSE)) | Yes | Yes |
 | Existing files under the TER-AI License 1.0 | 9 files with `SPDX-License-Identifier: LicenseRef-TER-AI-1.0`: `src/terai_router/tagentic/telegram.py`, `knowledge.py`, `verbatim.py`; the matching three `tests/test_tagentic_*.py` files; and the three `.github/DISCUSSION_TEMPLATE/tagentic-bot-*.yml` forms | TER-AI License 1.0 ([archived text](LICENSE-TER-AI-1.0.md)); their markers remain unchanged. AI training allowed; credit "TER-AI (klanarongz2009-sketch)" required; a modified file must stay under the same license with its source available | Yes | Yes |
 | Files explicitly under the TER-AI License 2.0 | only files carrying `SPDX-License-Identifier: LicenseRef-TER-AI-2.0` or explicitly listed as v2.0; at this revision: the TERAI1.1 code `src/terai_router/terai11/__init__.py`, `cli.py`, `tests/test_terai11.py`, `training/build_proverbs.py`, `eval/terai11_build.py`, `eval/terai11_eval.py` | Proposed TER-AI License 2.0 ([LICENSE-TER-AI.md](LICENSE-TER-AI.md)); substantive permissions and conditions carried forward from v1.0. It does not change v1.0 files, MIT code, GPL-3.0 data, the CC BY-SA 4.0 knowledge pack or third-party model licenses | Yes | Yes |
-| Intent model and other project data | `src/terai_router/data/model.json`, `typo_pairs.json`, `chitchat_th.json`; TERM AI trial: `src/terai_router/term_ai/data/model.json`, `train_data.json` | MIT (written or trained for this project, [DATA_LICENSE](DATA_LICENSE)) | Yes | Yes |
+| Intent model and other project data | `src/terai_router/data/model.json`, `chitchat_th.json`; TERM AI trial: `src/terai_router/term_ai/data/model.json`, `train_data.json` | MIT (written or trained for this project, [DATA_LICENSE](DATA_LICENSE)) | Yes | Yes |
 | TERAI1.1 Thai proverb and idiom pack (from Thai Wiktionary) and the TERAI1.1 eval files that quote it | `src/terai_router/data/proverbs_th.json`, `eval/terai11_heldout_v1.json`, `eval/terai11_dev_v1.json`, `eval/results/terai11_v1.jsonl` | CC BY-SA 4.0 ([DATA_LICENSE](DATA_LICENSE)) | Yes | Yes, with attribution to Wiktionary contributors and the same license on shared copies |
 | Thai knowledge pack (from Thai Wikipedia) | `src/terai_router/data/knowledge_th.json` and its web copy `docs/knowledge_th.json` | CC BY-SA 4.0 ([DATA_LICENSE](DATA_LICENSE)) | Yes | Yes, with attribution to Wikipedia contributors and the same license on shared copies |
 | MuML 1.0 WA note table and MuML 1.0 network weights (from the Nottingham Music Database via [jukedeck/nottingham-dataset](https://github.com/jukedeck/nottingham-dataset)) | `src/terai_router/muml_wa/data/markov.json`, its web copy `docs/muml_wa_table.js`, and `docs/muml-1.0-int8.bin` | GPL-3.0 (full text in `LICENSE-GPL-3.0.txt` next to each file; [DATA_LICENSE](DATA_LICENSE), [NOTICE](NOTICE) item 7) | Yes | Yes, under GPL-3.0: shared copies of these files must stay GPL-3.0 with their source named |

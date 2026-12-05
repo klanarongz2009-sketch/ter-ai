@@ -1,4 +1,5 @@
-"""TER-AI: offline Thai intent router that tolerates typos.
+"""TER-AI: offline Thai intent router. Typo correction is LLM-only now
+(see terai_router.intent_llm); the former rule table has been removed.
 
     >>> from terai_router import route
     >>> route('เส็ดหรือยัง')['intent']
@@ -6,9 +7,11 @@
 """
 from .model import IntentModel, features
 from .normalizer import normalize, skeleton
+from .intent_llm import LLMCorrectionUnavailable, correct_with_llm, route_with_llm
 
 __version__ = '0.19.0'
-__all__ = ['IntentModel', 'route', 'normalize', 'skeleton', 'features', 'INTENTS', 'Chat', 'Knowledge', '__version__']
+__all__ = ['IntentModel', 'route', 'route_with_llm', 'correct_with_llm', 'LLMCorrectionUnavailable',
+         'normalize', 'skeleton', 'features', 'INTENTS', 'Chat', 'Knowledge', '__version__']
 
 INTENTS = {
     'greet': 'greeting / ทักทาย',

@@ -24,7 +24,8 @@ MUML_TABLE_HEADER = """/*
 
 def main():
     model_raw = (DATA / 'model.json').read_text(encoding='utf-8')
-    typo_raw = (DATA / 'typo_pairs.json').read_text(encoding='utf-8')
+    _typo_path = DATA / 'typo_pairs.json'
+    typo_raw = _typo_path.read_text(encoding='utf-8') if _typo_path.exists() else '{}'
     model = json.loads(model_raw)
     results = json.loads((ROOT / 'eval' / 'results_v07.json').read_text(encoding='utf-8'))
     acc = results['test_set.json']['acc']

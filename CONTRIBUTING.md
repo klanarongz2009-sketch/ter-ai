@@ -1,6 +1,6 @@
 # Contributing to TER-AI
 
-Thanks for looking. The easiest place to start is the intent router: typo pairs, test cases and docs.
+Thanks for looking. The easiest place to start is the intent router: LLM typo correction, test cases and docs.
 Open tasks are labelled [good first issue](https://github.com/klanarongz2009-sketch/ter-ai/labels/good%20first%20issue)
 and [help wanted](https://github.com/klanarongz2009-sketch/ter-ai/labels/help%20wanted).
 
@@ -38,16 +38,16 @@ python eval/parity.py             # needs Node.js: checks the browser (JS) and P
 
 A pull request should keep `pytest` green and should not lower the numbers from `training/evaluate.py`.
 
-## Add a typo pair
+## Typo correction (LLM-only)
 
-Typo fixes live in `src/terai_router/data/typo_pairs.json`.
+Typo correction is entirely LLM-based now (the former rule table
+`src/terai_router/data/typo_pairs.json` has been removed). Do not add typo
+pairs or context rules. To change correction behaviour, edit the LLM system
+prompt in `src/terai_router/intent_llm.py` (LLM_CORRECT_SYSTEM) and the
+Ollama Modelfiles in `ollama/`, then add a test to
+`tests/test_intent_llm.py` with a fake client. `normalize()` only collapses
+repeated characters now.
 
-1. Add `["typed", "intended", "HIGH"]` to `safe_pairs` (use `"MED"` if you are less sure). Only add a pair when
-   the typed form is not itself a correct Thai word; otherwise it needs a context rule in `ctx_rules`.
-2. Add a test to `tests/test_normalizer.py`, for example
-   `assert normalize('เส็ดหรือยัง') == 'เสร็จหรือยัง'`, and one that shows a correct word is left alone.
-3. Rebuild the browser demo, which embeds the same table: `python docs/build_demo.py`.
-4. Run `pytest -q` and `python eval/parity.py`.
 
 ## Add a test case
 

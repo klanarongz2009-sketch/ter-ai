@@ -37,16 +37,10 @@
   }
 
   function create(model, typo) {
-    let pairs = (typo.safe_pairs || []).map(p => [p[0], p[1]]).concat((typo.candidate_pairs || []).map(p => [p[0], p[1]]));
-    pairs = pairs.map((p, i) => [p, i]).sort((a, b) => (b[0][0].length - a[0][0].length) || (a[1] - b[1])).map(x => x[0]);
-    const ctx = (typo.ctx_rules || []).map(r => [new RegExp(r[0], 'g'), r[1].replace(/\\(\d)/g, '$$$1'), r[2]]);
-
+    // Typo correction is LLM-only now (Python: terai_router.intent_llm);
+    // the former typo table argument is ignored for backward compatibility.
     function normalize(text) {
       let out = text; const changes = [];
-      for (const [re, rep, label] of ctx) { re.lastIndex = 0; const nw = out.replace(re, rep); if (nw !== out) { changes.push(label); out = nw; } }
-      for (const [typed, intended] of pairs) {
-        if (out.includes(typed)) { const [nw, n] = replaceGuarded(out, typed, intended); if (n) { changes.push(typed + '->' + intended); out = nw; } }
-      }
       const nw = out.replace(/(.)\1{3,}/g, '$1');
       if (nw !== out) { changes.push('repeat-collapse'); out = nw; }
       return { text: out, changes };

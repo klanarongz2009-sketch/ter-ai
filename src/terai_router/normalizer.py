@@ -1,71 +1,30 @@
-"""Thai typo normalizer used before the intent model.
+"""Thai text normalization used before the intent model.
 
-Steps, in this order (the JavaScript port in docs/index.html follows the same order):
-  1. context regex rules (for typos that are only safe in context, e.g. ท่า -> ถ้า at a word start)
-  2. known typo pairs, longest first, skipping an occurrence that already sits inside the
-     correct word (พิม inside พิมพ์)
-  3. collapse a character repeated 4+ times (อีกแล้ววววว -> อีกแล้ว)
+Typo correction is now entirely LLM-based (see terai_router.intent_llm);
+the former rule table (data/typo_pairs.json: context regex rules + known
+typo pairs) has been removed. normalize() itself no longer fixes known
+typos; it only collapses a character repeated 4+ times
+(อีกแล้ววววว -> อีกแล้ว). Use correct_with_llm() / route_with_llm() when
+LLM typo correction is available.
 
-skeleton() is a phonetic folding (tone and silent marks dropped, same-sound consonants and
-long/short vowels merged). The model uses it as extra features, so typos that are not in the
-typo table still land near the correct word.
+skeleton() is a phonetic folding (tone and silent marks dropped, same-sound
+consonants and long/short vowels merged). The model uses it as extra
+features, so typos that are not corrected still land near the correct word.
 """
-import json
 import re
-from importlib import resources
-
-_DATA = None
-
-
-def _load():
-    global _DATA
-    if _DATA is None:
-        raw = json.loads(resources.files('terai_router').joinpath('data/typo_pairs.json').read_text(encoding='utf-8'))
-        pairs = [(t, i) for t, i, *_ in raw.get('safe_pairs', [])]
-        pairs += [(t, i) for t, i, *_ in raw.get('candidate_pairs', [])]
-        # stable sort: longest typo first, ties keep file order (JS port does the same)
-        pairs = sorted(pairs, key=lambda p: -len(p[0]))
-        ctx = [(re.compile(p), r, lab) for p, r, lab in raw.get('ctx_rules', [])]
-        _DATA = {'pairs': pairs, 'ctx': ctx, 'raw': raw}
-    return _DATA
-
-
-def _replace_guarded(text, typed, intended):
-    offs = [k for k in range(len(intended) - len(typed) + 1) if intended.startswith(typed, k)]
-    out, i, n = [], 0, 0
-    while True:
-        j = text.find(typed, i)
-        if j < 0:
-            out.append(text[i:])
-            break
-        if any(j - k >= 0 and text.startswith(intended, j - k) for k in offs):
-            out.append(text[i:j + len(typed)])
-        else:
-            out.append(text[i:j] + intended)
-            n += 1
-        i = j + len(typed)
-    return ''.join(out), n
 
 
 _REPEAT = re.compile(r'(.)\1{3,}')
 
 
 def normalize(text, return_changes=False):
-    """Fix known typos. normalize('เส็ดยัง') -> 'เสร็จยัง'."""
-    d = _load()
+    """Collapse repeated characters only; typo correction is LLM-only now.
+
+    normalize('เส็ดยัง') == 'เส็ดยัง' (unchanged). For LLM correction use
+    terai_router.intent_llm.correct_with_llm().
+    """
     out = text
     changes = []
-    for pat, rep, label in d['ctx']:
-        new = pat.sub(rep, out)
-        if new != out:
-            changes.append(label)
-            out = new
-    for typed, intended in d['pairs']:
-        if typed in out:
-            new, n = _replace_guarded(out, typed, intended)
-            if n:
-                changes.append(f'{typed}->{intended}')
-                out = new
     new = _REPEAT.sub(r'\1', out)
     if new != out:
         changes.append('repeat-collapse')
