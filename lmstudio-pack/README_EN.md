@@ -4,6 +4,14 @@ Ready-to-import presets for LM Studio. Place the five .preset.json files in this
 ~/.lmstudio/config-presets on macOS or Linux, or %USERPROFILE%\.lmstudio\config-presets on Windows,
 then reopen LM Studio.
 
+## External test group
+
+Testing is coordinated in the Wabi group "TER-AI lmstudio-pack test":
+https://wabi.ai/group/join/KsCwbxlwkhnWMt6xYPqpNXesOuxmA0Fiu8utmIXBZjQ
+
+Join there to report results using TEST_RESULTS_TEMPLATE_EN.md. Desktop test has
+not been done on the build machine yet.
+
 ## Files
 
 - terai1.preset.json: TERAI1 chat preset for Gemma 4 E2B GGUF
