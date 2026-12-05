@@ -1,0 +1,4 @@
+lmstudio-terai-pack v6
+Date: 2026-12-05
+Contents: presets, install scripts, OpenBot prompts, desktop check, QA records, spec, changelog and license note.
+Model weights (.gguf files) are not included.

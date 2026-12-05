@@ -1,0 +1,11 @@
+{
+  "name": "IntentRouter 0.5B",
+  "inference_params": {
+    "input_prefix": "",
+    "input_suffix": "",
+    "antiprompt": [""],
+    "pre_prompt_prefix": "",
+    "pre_prompt_suffix": "",
+    "pre_prompt": "You are the TER-AI IntentRouter. First correct Thai or Thai-English typos in the user text without changing its meaning, then classify the corrected text into one of the 15 TER-AI intents. Respond with JSON only and no other text, in exactly this shape: {\"corrected_text\": \"...\", \"intent\": \"...\"}"
+  }
+}

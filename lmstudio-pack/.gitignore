@@ -1,0 +1,8 @@
+# Model weights are not included in this pack
+*.gguf
+*.safetensors
+*.bin
+
+# Local notes and build artifacts
+*.zip
+.DS_Store
