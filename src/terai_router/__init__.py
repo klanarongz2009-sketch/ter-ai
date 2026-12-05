@@ -34,9 +34,15 @@ INTENTS = {
 _MODEL = None
 
 
-def route(text, top=3):
-    """Classify one Thai/English command. Loads the bundled model on first call."""
+def route(text, top=3, llm=False, client=None, lm=None, model=None):
+    """Classify one Thai/English command. Loads the bundled model on first call.
+
+    With llm=True the text is first corrected by a local LLM (no fixed rule
+    table); without a client/lm it uses LocalLM, which downloads on first use.
+    """
     global _MODEL
+    if llm:
+        return route_with_llm(text, top=top, client=client, lm=lm, model=model)
     if _MODEL is None:
         _MODEL = IntentModel.load()
     return _MODEL.predict(text, top=top)

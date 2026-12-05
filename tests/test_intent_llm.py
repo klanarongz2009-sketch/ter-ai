@@ -29,6 +29,22 @@ def test_route_with_llm_corrections_then_classifies():
     assert r['intent'] == 'status'
 
 
+def test_route_llm_flag_delegates():
+    from terai_router import route
+
+    r = route('เส็ดหรือยัง', llm=True, client=lambda messages: 'เสร็จหรือยัง')
+    assert r['corrected'] == 'เสร็จหรือยัง'
+    assert r['correction'] == 'llm'
+    assert r['intent'] == 'status'
+
+
+def test_route_default_offline():
+    from terai_router import route
+
+    r = route('ทำต่อ')
+    assert r['intent'] == 'go_on'
+
+
 def test_no_client_no_silent_rule_fallback(monkeypatch):
     # Without a client and without llama-cpp, correction must fail loudly,
     # never fall back to the removed rule table.

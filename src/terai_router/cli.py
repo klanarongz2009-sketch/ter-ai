@@ -22,15 +22,20 @@ import sys
 import warnings
 
 from . import __version__, route
+from .intent_llm import LLMCorrectionUnavailable, correct_with_llm
 
 
-def _emit(text, as_json, threshold):
-    r = route(text)
+def _emit(text, as_json, threshold, llm=False):
+    r = route(text, llm=llm)
     intent = r['intent'] if r['confidence'] >= threshold else 'unknown'
     if as_json:
-        print(json.dumps({'text': text, 'intent': intent, 'confidence': round(r['confidence'], 4),
-                          'normalized': r['normalized'], 'coverage': round(r['coverage'], 3),
-                          'top': [[k, round(v, 4)] for k, v in r['ranking']]}, ensure_ascii=False))
+        data = {'text': text, 'intent': intent, 'confidence': round(r['confidence'], 4),
+                'normalized': r['normalized'], 'coverage': round(r['coverage'], 3),
+                'top': [[k, round(v, 4)] for k, v in r['ranking']]}
+        if 'corrected' in r:
+            data['corrected'] = r['corrected']
+            data['correction'] = r['correction']
+        print(json.dumps(data, ensure_ascii=False))
     else:
         print(f"{intent}\t{r['confidence']:.2f}\t{r['normalized']}")
 
@@ -192,6 +197,8 @@ def chat_main(argv=None):
     ap.add_argument('--image', metavar='FILE', help='ask about this image first (TERAI1 vision), then keep chatting')
     ap.add_argument('--setup', action='store_true', help='download weights; TERAI1SML needs about 415 MB and is text-only')
     ap.add_argument('--trace', action='store_true', help='print which tool answered and the grounding check')
+    ap.add_argument('--llm-correct', action='store_true',
+                    help='opt-in: correct Thai typos with the local LLM before answering (no fixed rule table)')
     _voice_arg(ap)
     a = ap.parse_args(argv)
     if a.setup:
@@ -262,6 +269,12 @@ def chat_main(argv=None):
                     print('terai> TERAI1SML is text-only; use --brain terai1 for image reading', flush=True)
                     continue
                 brain.lm.vision = True
+            if a.llm_correct and command is None:
+                try:
+                    line = correct_with_llm(line, lm=brain.lm if brain is not None else None)
+                except LLMCorrectionUnavailable as e:
+                    print('terai chat: LLM correction unavailable, continuing without it: ' + str(e), file=sys.stderr)
+                    a.llm_correct = False
             try:
                 answer = brain.reply(line, image=image) if brain is not None else c.reply(line)
             except Exception as e:  # model or image problem: say it and keep the chat going
@@ -349,22 +362,27 @@ def _dispatch(argv=None):
     ap.add_argument('text', nargs='*', help="text to classify; '-' reads lines from stdin")
     ap.add_argument('--json', action='store_true', help='print JSON')
     ap.add_argument('--threshold', type=float, default=0.0, help="below this confidence print 'unknown'")
+    ap.add_argument('--llm-correct', action='store_true',
+                    help='opt-in: correct Thai typos with the local LLM before classifying (no fixed rule table)')
     from .versions import version_line
     ap.add_argument('--version', action='version', version=version_line())
     a = ap.parse_args(argv)
-    if a.text == ['-']:
-        for line in sys.stdin:
-            if line.strip():
-                _emit(line.strip(), a.json, a.threshold)
-        return 0
-    if a.text:
-        _emit(' '.join(a.text), a.json, a.threshold)
-        return 0
     try:
+        if a.text == ['-']:
+            for line in sys.stdin:
+                if line.strip():
+                    _emit(line.strip(), a.json, a.threshold, llm=a.llm_correct)
+            return 0
+        if a.text:
+            _emit(' '.join(a.text), a.json, a.threshold, llm=a.llm_correct)
+            return 0
         while True:
             line = input('terai> ').strip()
             if line:
-                _emit(line, a.json, a.threshold)
+                _emit(line, a.json, a.threshold, llm=a.llm_correct)
+    except LLMCorrectionUnavailable as e:
+        print('terai: ' + str(e), file=sys.stderr)
+        return 2
     except (EOFError, KeyboardInterrupt):
         print()
     return 0
