@@ -169,10 +169,44 @@ def test_gemma_failure_falls_back_to_offline_unless_disabled():
         generate('แมว', engine='gemma', backend=FakeBackend(['no', 'still no']), fallback=False)
 
 
-def test_auto_uses_offline_without_weights(monkeypatch, tmp_path):
+def test_auto_uses_offline_without_llama_runtime(monkeypatch, tmp_path):
     monkeypatch.setenv('TERAI_MODELS_DIR', str(tmp_path))
+    monkeypatch.setattr(gemma, 'llama_cpp_available', lambda: False)
     assert gemma.is_downloaded('e2b') is False
     assert generate('cat', engine='auto').engine == 'offline'
+
+
+def test_auto_downloads_weights_when_runtime_present(monkeypatch, tmp_path):
+    """Bundled model: auto uses Gemma when llama-cpp is installed, even before
+    the weights are on disk; the backend downloads them on first use."""
+    monkeypatch.setenv('TERAI_MODELS_DIR', str(tmp_path))
+    monkeypatch.setattr(gemma, 'llama_cpp_available', lambda: True)
+    monkeypatch.setattr(gemma, 'is_downloaded', lambda model=None: False)
+    seen = {}
+
+    def factory(**kw):
+        seen.update(kw)
+        return FakeBackend([GOOD])
+
+    monkeypatch.setattr(gemma, 'GemmaBackend', factory)
+    art = generate('cat', engine='auto')
+    assert art.engine == 'gemma'
+    assert seen.get('auto_download') is True
+
+
+def test_auto_falls_back_to_offline_when_download_fails(monkeypatch, tmp_path):
+    monkeypatch.setenv('TERAI_MODELS_DIR', str(tmp_path))
+    monkeypatch.setattr(gemma, 'llama_cpp_available', lambda: True)
+
+    class FailingBackend:
+        label = 'gemma-4-fake'
+
+        def complete(self, messages, **kw):
+            raise OSError('network down while downloading weights')
+
+    monkeypatch.setattr(gemma, 'GemmaBackend', lambda **kw: FailingBackend())
+    art = generate('cat', engine='auto', fallback=True)
+    assert art.engine == 'offline' and art.fallback_reason and 'network down' in art.fallback_reason
 
 
 def test_models_are_official_gemma_4_ggufs():

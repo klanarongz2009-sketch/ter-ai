@@ -258,7 +258,7 @@ Before v0.16.0 every chat reply came from a fixed template, so replies sounded s
 ```
 pip install "terai-router[llm] @ git+https://github.com/klanarongz2009-sketch/ter-ai.git@v0.17.0"
 terai chat --setup                       # once: about 4.3 GB (3.35 GB model + 0.99 GB vision projector), SHA-256 checked
-terai chat                               # TERAI1 when installed, else the rule chat
+terai chat                               # TERAI1 when the llama-cpp runtime is installed (weights download on first use), else the rule chat
 terai chat --brain terai1                # always TERAI1 (--brain terai1beta: old name, still works)
 terai chat --image menu.png              # ask about an image first, then keep chatting
 terai vision sign.jpg                    # describe the image and read its Thai/English text
@@ -267,7 +267,7 @@ terai chat --brain rules                 # the rule chat only (v0.8.0 to v0.14.0
 terai chat --trace                       # show which tool answered and the grounding check
 ```
 
-Weights go to `~/.cache/terai/models` (or `TERAI_MODELS_DIR`); `TERAI_THREADS` or `--threads` sets CPU threads. `--model e4b` uses Gemma 4 E4B (4.9 GB, slower). Without llama-cpp-python or the weights, `terai chat` is the rule chat and says so in its first line. The web demo keeps the rule chat: TERAI1 and image reading are CLI only.
+Weights go to `~/.cache/terai/models` (or `TERAI_MODELS_DIR`); `TERAI_THREADS` or `--threads` sets CPU threads. `--model e4b` uses Gemma 4 E4B (4.9 GB, slower). Without llama-cpp-python, `terai chat` is the rule chat and says so in its first line; with it, the model weights download automatically on first use (no separate --setup step needed, though --setup still works to pre-download them). The web demo keeps the rule chat: TERAI1 and image reading are CLI only.
 
 Measured on the fixed set `eval/terai1beta_cases_v15.json` (the TERAI1 test set; the file keeps the model's v0.16.0 name) (52 cases: 8 calculator, 4 date and time, 4 units, 4 memory, 10 knowledge with an answer in the pack, 10 questions with no source, 12 small-talk messages in 4 groups of 3 similar messages). Same machine as above (AMD EPYC, 8 cores, no GPU), Gemma 4 E2B Q4_0 on llama-cpp-python, 4 threads. Other jobs were using the CPU at the same time (load average about 15 on 8 cores), so the latency below is pessimistic; the first test run of an earlier build measured p50 2.4 s, p95 9.6 s.
 
@@ -474,7 +474,7 @@ pip install "terai-router[sankpup] @ git+https://github.com/klanarongz2009-sketc
 # plus local Gemma 4 through llama-cpp-python (CPU is fine)
 pip install "terai-router[sankpup-gemma] @ git+https://github.com/klanarongz2009-sketch/ter-ai.git"
 
-terai sankpup "แมวสีส้มนั่งบนดวงจันทร์" -o cat.png              # auto: Gemma if downloaded, else offline
+terai sankpup "แมวสีส้มนั่งบนดวงจันทร์" -o cat.png              # auto: Gemma (downloads on first use), else offline
 terai sankpup "a red sailboat on the sea" --engine offline -o boat.jpg
 terai sankpup --pull                    # download Gemma 4 E2B (QAT Q4_0 GGUF, 3.35 GB, SHA-256 checked)
 terai sankpup "หุ่นยนต์ถือดอกไม้" --engine gemma -o robot.png --save-code --json
@@ -490,7 +490,7 @@ save(art, "house.png", save_code=True)   # house.png + house.svg
 
 - **Engines:** `gemma` (local Gemma 4 writes the SVG; retries once with the error message if the code is unusable,
   then falls back to offline unless `--no-fallback`), `offline` (deterministic rules and vector templates, instant,
-  no download) and `auto` (Gemma only if llama-cpp-python is installed and the weights are already on disk).
+  no download) and `auto` (Gemma whenever llama-cpp-python is installed: the weights download on first use, so no separate --pull step or server is needed; offline only when the runtime is missing or the download fails).
 - **Models:** default `e2b` (Gemma 4 E2B, runs in 8 GB RAM on CPU). `e4b`, `12b`, `26b-a4b` and `31b` can be picked
   with `--model` on machines with more memory or a GPU; a path to any `.gguf` also works. Weights are Google's
   official QAT Q4_0 GGUF builds from Hugging Face, downloaded on first use into `~/.cache/terai/models`

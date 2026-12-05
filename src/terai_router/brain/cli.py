@@ -90,9 +90,10 @@ def make_brain(chat, engine: str, model: str | None, threads: int | None, quiet:
         return None
     if engine == 'terai1sml':
         model = L.SML_MODEL
-    if engine == 'auto' and not L.available(model or L.DEFAULT_MODEL):
+    if engine == 'auto' and not L.G.llama_cpp_available():
         if not quiet:
-            print(f'[{MODEL_ID}] local model not installed, using the rule chat. Install: terai chat --setup',
+            print(f'[{MODEL_ID}] local model runtime (llama-cpp-python) not installed, using the rule chat. '
+                  'Install: pip install "terai-router[llm] @ git+https://github.com/klanarongz2009-sketch/ter-ai.git"',
                   file=sys.stderr)
         return None
     from .agent import Brain

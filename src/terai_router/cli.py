@@ -183,8 +183,9 @@ def chat_main(argv=None):
                     help="command that plays a WAV file (default: first of ffplay, paplay, aplay, afplay, mpv, "
                          "termux-media-player); 'none' only saves the files")
     ap.add_argument('--brain', choices=['auto', 'terai1', 'terai1sml', 'terai1beta', 'rules'], default='auto',
-                    help='auto (default): TERAI1 (beta; local Gemma 4 writes replies, TER-AI rules are tools) when installed, '
-                         'else rule chat; terai1: always TERAI1; terai1sml: small text-only Qwen model; '
+                    help='auto (default): TERAI1 (beta; local Gemma 4 writes replies, TER-AI rules are tools) when the '
+                         'llama-cpp runtime is installed (weights download on first use), else rule chat; '
+                         'terai1: always TERAI1; terai1sml: small text-only Qwen model; '
                          'terai1beta: deprecated alias; rules: rule chat only')
     ap.add_argument('--model', default=None, help='model variant: e2b (default), e4b, or sml (TERAI1SML, 415 MB text-only)')
     ap.add_argument('--threads', type=int, default=None, help='CPU threads for the model (default: all)')

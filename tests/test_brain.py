@@ -166,3 +166,24 @@ def test_rule_chat_output_unchanged():
     for q in ['สวัสดี', '25*48', 'วันนี้วันที่เท่าไร']:
         assert a.reply(q) == b.reply(q)
     assert a.last_step == '_datetime'
+
+
+def test_make_brain_auto_uses_model_when_runtime_present(monkeypatch):
+    """Bundled model: auto returns a Brain when llama-cpp is installed, even
+    if the weights are not on disk yet (they download on first use)."""
+    from terai_router.brain.cli import make_brain
+    from terai_router.brain import local as L
+
+    monkeypatch.setattr(L.G, 'llama_cpp_available', lambda: True)
+    monkeypatch.setattr(L, 'available', lambda model='e2b', vision=False: False)
+    brain = make_brain(Chat(now=NOW, seed=1), 'auto', None, 1, quiet=True)
+    assert isinstance(brain, Brain)
+    assert brain.lm.auto_download is True
+
+
+def test_make_brain_auto_falls_back_to_rules_without_runtime(monkeypatch):
+    from terai_router.brain.cli import make_brain
+    from terai_router.brain import local as L
+
+    monkeypatch.setattr(L.G, 'llama_cpp_available', lambda: False)
+    assert make_brain(Chat(now=NOW, seed=1), 'auto', None, 1, quiet=True) is None

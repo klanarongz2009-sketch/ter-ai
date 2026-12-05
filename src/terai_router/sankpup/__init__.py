@@ -54,8 +54,10 @@ def generate(prompt: str, engine: str = "auto", model: str | None = None, seed: 
     """Turn ``prompt`` into sanitized SVG.
 
     ``engine``: ``offline`` (rules/templates, instant), ``gemma`` (local Gemma 4
-    writes the SVG; downloads weights on first use) or ``auto`` (Gemma only if
-    it is installed and its weights are already on disk, else offline).
+    writes the SVG; downloads weights on first use) or ``auto`` (Gemma whenever
+    the llama-cpp-python runtime is installed: weights download on first use,
+    no separate server or ``--pull`` step needed; offline only when the runtime
+    is missing or the download/load fails).
     With ``fallback`` the offline generator answers if Gemma fails.
     """
     _eos_warn("sankpup")
@@ -69,13 +71,13 @@ def generate(prompt: str, engine: str = "auto", model: str | None = None, seed: 
         return _offline(prompt, seed, started)
     if engine == "auto" and backend is None:
         server = backend_kw.get("server")
-        if not server and not (gemma.llama_cpp_available() and gemma.is_downloaded(model)):
+        if not server and not gemma.llama_cpp_available():
             return _offline(prompt, seed, started)
     if backend is None:
-        backend = gemma.GemmaBackend(model=model, auto_download=(engine == "gemma"), **backend_kw)
+        backend = gemma.GemmaBackend(model=model, auto_download=True, **backend_kw)
     try:
         svg, info = gemma.draw_svg(backend, prompt, attempts=attempts, seed=seed or None, timeout=timeout)
-    except (gemma.GemmaUnavailable, SvgError, ValueError) as exc:
+    except (gemma.GemmaUnavailable, SvgError, ValueError, OSError) as exc:
         if not fallback:
             raise
         return _offline(prompt, seed, started, reason=str(exc))
