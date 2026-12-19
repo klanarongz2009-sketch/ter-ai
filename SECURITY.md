@@ -47,6 +47,12 @@ TER-AI also uses optional third-party libraries, model weights, and external ser
 
 Do not test against systems, accounts, bots, or data that you do not own or have explicit permission to assess. Do not disrupt the hosted bot or service, access another user's private information, or publish a working exploit while a report is being reviewed.
 
+
+
+### Tagentic execution boundary
+
+Tagentic's approval prompts are a user-consent safeguard, not an operating-system sandbox. File tools resolve paths inside the selected workspace, but the workspace is not a jail for processes started by `run_python` or `run_shell`. Those processes run with the permissions of the account running TER-AI and may be able to access resources outside the workspace. The `--yes` option bypasses interactive confirmation for gated actions. Use it only in a trusted environment with tasks and inputs you control; do not treat it as a safe mode for untrusted prompts, files, or model output. Keep the process account least-privileged and do not run Tagentic with elevated privileges unless strictly necessary.
+
 ### Acknowledgement, updates, and resolution
 
 There is **no guaranteed response or remediation time**. TER-AI is maintained by one person who may be unavailable for extended periods; a report may remain unread until the maintainer is able to access the project. Automated issue and discussion bots are not the maintainer and do not triage private security reports.
