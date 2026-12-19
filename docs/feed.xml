@@ -7,12 +7,22 @@
 <description>TER-AI: Thai-first offline AI toolkit by Bogus. Thai intent routing, local-model chat and image input, Thai speech, SVG images, browser music writing and the Temmo game-making prototype. Latest release v0.19.0 under the MIT License.</description>
 <language>th</language>
 <generator>Wabi (code-generated feed)</generator>
-<lastBuildDate>Sat, 19 Dec 2026 17:10:00 +0700</lastBuildDate>
+<lastBuildDate>Sat, 19 Dec 2026 20:24:23 +0700</lastBuildDate>
 <itunes:author>Bogus</itunes:author>
 <itunes:owner><itunes:name>Bogus</itunes:name><itunes:email>klanarongz2009@gmail.com</itunes:email></itunes:owner>
 <itunes:image href="https://klanarongz2009-sketch.github.io/ter-ai/podcast/artwork.png"/>
 <itunes:category text="Technology"/>
 <itunes:explicit>false</itunes:explicit>
+<item>
+<title>TERAI1.1 คืออะไร — โหมดเรียงความและคลังสำนวนไทย</title>
+<description>ตอนที่สองคุยเรื่องของใหม่ในรุ่นล่าสุด คือโหมดเทอร์เอไอหนึ่งจุดหนึ่งที่ช่วยเขียนเรียงความภาษาไทยสามขั้น และค้นสำนวนไทยจากคลังหนึ่งพันรายการขึ้นไปพร้อมที่มา โหมดนี้ไม่เปิดเอง ผู้ใช้ต้องเลือกเปิดก่อน และจะไม่เดาคำตอบเมื่อค้นแล้วไม่พบในคลัง รายละเอียดทั้งหมดอยู่ในเอกสารประจำโครงการบน GitHub</description>
+<link>https://github.com/klanarongz2009-sketch/ter-ai</link>
+<guid isPermaLink="false">terai-podcast-episode-02-2026-12-19</guid>
+<pubDate>Sat, 19 Dec 2026 20:24:23 +0700</pubDate>
+<enclosure url="https://klanarongz2009-sketch.github.io/ter-ai/podcast/episode-02-terai1-1.mp3" length="588960" type="audio/mpeg"/>
+<itunes:duration>01:38</itunes:duration>
+<itunes:explicit>false</itunes:explicit>
+</item>
 <item>
 <title>TER-AI คืออะไร — ตอนแนะนำตัว</title>
 <description>ตอนแนะนำตัวสั้น ๆ ว่า TER-AI คือโปรเจกต์เอไอภาษาไทยแบบออฟไลน์ มีอะไรบ้าง และดูโค้ดกับเอกสารได้ที่ไหน รุ่นล่าสุด v0.19.0 ภายใต้สัญญาอนุญาต MIT</description>
