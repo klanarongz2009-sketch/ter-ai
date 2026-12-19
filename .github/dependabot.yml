@@ -1,0 +1,28 @@
+version: 2
+
+updates:
+  # Keep GitHub Actions dependencies current and receive security update PRs.
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 5
+    labels:
+      - dependencies
+      - security
+
+  # Track Python dependencies declared in pyproject.toml and uv.lock.
+  - package-ecosystem: pip
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 10
+    labels:
+      - dependencies
+      - security
+    groups:
+      python-dependencies:
+        patterns:
+          - "*"
