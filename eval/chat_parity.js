@@ -12,7 +12,9 @@ const DATA = path.join(ROOT, 'src', 'terai_router', 'data');
 const TERAI = require(path.join(ROOT, 'docs', 'terai.js'));
 const { Chat, Knowledge, WebSearch } = require(path.join(ROOT, 'docs', 'chat.js'));
 const load = f => JSON.parse(fs.readFileSync(path.join(DATA, f), 'utf8'));
-const router = TERAI.create(load('model.json'), load('typo_pairs.json'));
+// typo_pairs.json was intentionally removed when typo correction became LLM-only (2026-12-05).
+// TERAI.create keeps the second argument only for backward compatibility; it is ignored.
+const router = TERAI.create(load('model.json'), null);
 const chitchat = load('chitchat_th.json').pairs;
 const kb = new Knowledge(load('knowledge_th.json'));
 function webKey(url) { const u = new URL(url); return u.host + '|' + (u.searchParams.get('gsrsearch') || ''); }
