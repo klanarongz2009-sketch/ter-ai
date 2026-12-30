@@ -61,3 +61,18 @@ def test_regression_frozen_test_set(model):
 
 def test_regression_heldout(model):
     assert _acc(model, 'heldout_v07.json') >= 0.85
+
+
+def test_english_v08_regression(model):
+    sets = json.load(open(os.path.join(REPO, 'eval', 'intent_en_v08.json'), encoding='utf-8'))
+    items = [item for values in sets.values() for item in values]
+    assert sum(model.predict(text)['intent'] == intent for text, intent in items) / len(items) >= 0.9
+
+
+@pytest.mark.parametrize('text,intent', [
+    ('what is my name', 'get_name'),
+    ('do you know my name', 'get_name'),
+    ('pick a number', 'random'),
+])
+def test_previous_english_misses(model, text, intent):
+    assert model.predict(text)['intent'] == intent
