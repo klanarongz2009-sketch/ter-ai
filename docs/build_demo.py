@@ -27,11 +27,16 @@ def main():
     _typo_path = DATA / 'typo_pairs.json'
     typo_raw = _typo_path.read_text(encoding='utf-8') if _typo_path.exists() else '{}'
     model = json.loads(model_raw)
-    results = json.loads((ROOT / 'eval' / 'results_v07.json').read_text(encoding='utf-8'))
-    acc = results['test_set.json']['acc']
+    import sys
+    sys.path.insert(0, str(ROOT / 'src'))
+    from terai_router.model import IntentModel
+    router = IntentModel.load(str(DATA / 'model.json'))
+    test_sets = json.loads((ROOT / 'eval' / 'test_set.json').read_text(encoding='utf-8'))
+    test_rows = [row for name, rows in test_sets.items() if not name.startswith('_') for row in rows]
+    acc = sum(router.predict(text)['intent'] == intent for text, intent in test_rows) / len(test_rows)
     size_mb = (DATA / 'model.json').stat().st_size / 1e6
     html = (DOCS / 'demo_template.html').read_text(encoding='utf-8')
-    html = (html.replace('__VERSION__', 'v' + results['model_version'])
+    html = (html.replace('__VERSION__', 'v' + model['meta']['version'])
                 .replace('__CLASSES__', str(len(model['classes'])))
                 .replace('__SIZE__', f'{size_mb:.1f} MB')
                 .replace('__ACC__', f'{acc * 100:.1f}%')

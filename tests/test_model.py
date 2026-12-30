@@ -1,5 +1,6 @@
 import json
 import os
+import re
 
 import pytest
 
@@ -46,6 +47,17 @@ def test_output_shape():
 def test_model_is_small():
     p = os.path.join(REPO, 'src', 'terai_router', 'data', 'model.json')
     assert os.path.getsize(p) < 8 * 1024 * 1024
+
+
+def test_browser_demo_uses_packaged_model():
+    model_path = os.path.join(REPO, 'src', 'terai_router', 'data', 'model.json')
+    html_path = os.path.join(REPO, 'docs', 'index.html')
+    model = json.load(open(model_path, encoding='utf-8'))
+    html = open(html_path, encoding='utf-8').read()
+    embedded = re.search(r'^const MODEL = (\{.*\});$', html, re.MULTILINE)
+    assert embedded
+    assert json.loads(embedded.group(1)) == model
+    assert f"router (v{model['meta']['version']}," in html
 
 
 def _acc(model, name):
