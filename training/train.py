@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""Train the v0.7 intent model -> src/terai_router/data/model.json
+"""Train the intent model -> src/terai_router/data/model.json
 
 multinomial logistic regression (softmax) over binary char n-gram features, L2, L-BFGS (scipy).
 Weights are quantized to int8 with one global scale; inference uses the quantized weights only.
 Model selection uses a 10% validation split of the training rows, never the eval sets.
 
-usage: python training/train.py [--l2 1e-4] [--min-count 2]
+usage: python training/train.py [--l2 1e-4] [--min-count 2] [--data FILE]
+                                [--extra-data FILE] [--version VERSION]
 """
 import argparse
 import base64
@@ -61,8 +62,12 @@ def main():
     ap.add_argument('--l2', type=float, default=None, help='skip the search and use this value')
     ap.add_argument('--min-count', type=int, default=2)
     ap.add_argument('--data', default='train_v07.json', help='rows file inside training/')
+    ap.add_argument('--extra-data', help='optional second rows file inside training/')
+    ap.add_argument('--version', default='0.7.0', help='model version to write')
     a = ap.parse_args()
     data = json.load(open(os.path.join(HERE, a.data), encoding='utf-8'))['rows']
+    if a.extra_data:
+        data += json.load(open(os.path.join(HERE, a.extra_data), encoding='utf-8'))['rows']
     classes = sorted({y for _, y, _ in data})
     cid = {c: i for i, c in enumerate(classes)}
     cnt = {}
@@ -99,7 +104,7 @@ def main():
     keep = np.where(np.abs(Q).max(1) > 0)[0]
     Q = Q[keep]
     model = {
-        'meta': {'name': 'TER-AI intent router', 'version': '0.7.0', 'trained_rows': int(X.shape[0]),
+        'meta': {'name': 'TER-AI intent router', 'version': a.version, 'trained_rows': int(X.shape[0]),
                  'l2': l2, 'min_count': a.min_count, 'features_before_prune': int(X.shape[1]),
                  'features': int(len(keep))},
         'classes': classes, 'features': CFG, 'scale': scale,

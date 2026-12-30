@@ -1,5 +1,6 @@
 import json
 import os
+import re
 
 import pytest
 
@@ -48,6 +49,19 @@ def test_model_is_small():
     assert os.path.getsize(p) < 8 * 1024 * 1024
 
 
+def test_browser_demo_uses_packaged_model():
+    model_path = os.path.join(REPO, 'src', 'terai_router', 'data', 'model.json')
+    html_path = os.path.join(REPO, 'docs', 'index.html')
+    model = json.load(open(model_path, encoding='utf-8'))
+    html = open(html_path, encoding='utf-8').read()
+    embedded = re.search(r'^const MODEL = (\{.*\});$', html, re.MULTILINE)
+    assert embedded
+    assert json.loads(embedded.group(1)) == model
+    assert f"router (v{model['meta']['version']}," in html
+    assert 'href="https://github.com/klanarongz2009-sketch/ter-ai/releases.atom"' in html
+    assert 'href="https://klanarongz2009-sketch.github.io/ter-ai/feed.xml"' in html
+
+
 def _acc(model, name):
     sets = json.load(open(os.path.join(REPO, 'eval', name), encoding='utf-8'))
     items = [it for k, v in sets.items() if not k.startswith('_') for it in v]
@@ -61,3 +75,18 @@ def test_regression_frozen_test_set(model):
 
 def test_regression_heldout(model):
     assert _acc(model, 'heldout_v07.json') >= 0.85
+
+
+def test_english_v08_regression(model):
+    sets = json.load(open(os.path.join(REPO, 'eval', 'intent_en_v08.json'), encoding='utf-8'))
+    items = [item for values in sets.values() for item in values]
+    assert sum(model.predict(text)['intent'] == intent for text, intent in items) / len(items) >= 0.9
+
+
+@pytest.mark.parametrize('text,intent', [
+    ('what is my name', 'get_name'),
+    ('do you know my name', 'get_name'),
+    ('pick a number', 'random'),
+])
+def test_previous_english_misses(model, text, intent):
+    assert model.predict(text)['intent'] == intent
