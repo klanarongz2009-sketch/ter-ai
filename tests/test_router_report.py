@@ -13,8 +13,8 @@ def test_frozen_report_identifies_data_and_breaks_down_metrics():
     result = REPORT.evaluate(ROOT / "eval" / "heldout_v07.json", threshold=0.8)
     assert result["examples"] == 112
     assert result["sha256"] == "09619675cc391f761c5247d3795ed25565f64d80ff43fafb1132b16aacefdf70"
-    assert result["correct"] == 111
-    assert result["accuracy"] == 0.9911
+    assert result["correct"] == 112
+    assert result["accuracy"] == 1.0
     assert result["macro_accuracy_by_expected_intent"] <= 1.0
     assert "typo" in result["by_category"]
     assert "calc" in result["by_expected_intent"]

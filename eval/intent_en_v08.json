@@ -1,0 +1,38 @@
+{
+  "name_recall": [
+    ["state my preferred name", "get_name"],
+    ["which name belongs to my profile", "get_name"],
+    ["retrieve my saved nickname", "get_name"],
+    ["what is my user name here", "get_name"],
+    ["identify me by the name I chose", "get_name"],
+    ["repeat my given name please", "get_name"],
+    ["what is the label you use for me", "get_name"],
+    ["what was my chosen display name", "get_name"],
+    ["which personal name did I provide earlier", "get_name"],
+    ["can you retrieve my identity label", "get_name"]
+  ],
+  "random_number": [
+    ["roll a pair of dice and share the outcome", "random"],
+    ["let chance select an integer for us", "random"],
+    ["generate an unpredictable digit", "random"],
+    ["choose a value by lottery", "random"],
+    ["use a coin toss to decide", "random"],
+    ["pick one of these at random", "random"],
+    ["let randomness choose between 1 and 6", "random"],
+    ["produce a randomly selected value", "random"],
+    ["let the dice decide for me", "random"],
+    ["draw an integer blindly", "random"]
+  ],
+  "arithmetic": [
+    ["how many are 18 and 27 combined", "calc"],
+    ["subtracting 17 from 46 gives what", "calc"],
+    ["the quotient of 81 and 9", "calc"],
+    ["multiply these: 14 by 16", "calc"],
+    ["find 30% of 90", "calc"],
+    ["average the values 4, 7, 10", "calc"],
+    ["what is 3 raised to 5", "calc"],
+    ["what do 32 and 51 add up to", "calc"],
+    ["what is 9 cubed", "calc"],
+    ["total of numbers 5, 6, 9", "calc"]
+  ]
+}

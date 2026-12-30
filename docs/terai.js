@@ -1,4 +1,4 @@
-/* TER-AI v0.7 inference in JavaScript. Same steps and integer arithmetic as src/terai_router/*.py.
+/* TER-AI intent-router inference in JavaScript. Same steps and integer arithmetic as src/terai_router/*.py.
    Browser: TERAI.create(modelJson, typoJson) ; Node: require('./terai.js').create(...) */
 (function (root, factory) {
   if (typeof module === 'object' && module.exports) module.exports = factory();
