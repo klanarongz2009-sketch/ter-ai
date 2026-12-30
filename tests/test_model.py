@@ -58,6 +58,8 @@ def test_browser_demo_uses_packaged_model():
     assert embedded
     assert json.loads(embedded.group(1)) == model
     assert f"router (v{model['meta']['version']}," in html
+    assert 'href="https://github.com/klanarongz2009-sketch/ter-ai/releases.atom"' in html
+    assert 'href="https://klanarongz2009-sketch.github.io/ter-ai/feed.xml"' in html
 
 
 def _acc(model, name):
