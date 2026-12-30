@@ -11,12 +11,21 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'eval'))
 
 
+def run_node(args):
+    res = subprocess.run(['node'] + args, capture_output=True, text=True, check=False)
+    assert res.returncode == 0, (
+        f"Node parity runner exited with {res.returncode}.\\n"
+        f"STDOUT:\\n{res.stdout}\\nSTDERR:\\n{res.stderr}"
+    )
+    return res
+
+
 @pytest.mark.skipif(shutil.which('node') is None, reason='node not installed')
 @pytest.mark.parametrize('name', ['chat_regress_v08.json', 'chat_eval_v08.json'])
 def test_js_chat_matches_python(name):
     import parity
     path = str(ROOT / 'eval' / name)
-    res = subprocess.run(['node', str(ROOT / 'eval' / 'chat_parity.js'), path], capture_output=True, text=True, check=True)
+    res = run_node([str(ROOT / 'eval' / 'chat_parity.js'), path])
     js = json.loads(res.stdout)[path]
     py = parity.python_chat(path)
     assert js == py
@@ -33,7 +42,7 @@ def test_demo_page_has_chat_mode():
 def test_js_web_chat_matches_python():
     import parity
     fix, spec = str(ROOT / 'eval' / 'web_fixtures_v09.json'), str(ROOT / 'eval' / 'chat_web_v09.json')
-    res = subprocess.run(['node', str(ROOT / 'eval' / 'chat_parity.js'), '--web', fix, spec], capture_output=True, text=True, check=True)
+    res = run_node([str(ROOT / 'eval' / 'chat_parity.js'), '--web', fix, spec])
     js = json.loads(res.stdout)[spec]
     py = parity.python_web_chat(fix, spec)
     assert js == py
