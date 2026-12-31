@@ -41,10 +41,9 @@ Last updated: 2026-12-05 (latest release v0.19.0).
 
 TER-AI has no budget. Everything it uses is free today, so a change in any free service can stop the project.
 
-- **Built with an AI agent (Wabi):** most of the work (code, model training, releases, the wiki and automatic issue replies) is done by an AI agent in Wabi, the main assistant since Dec 2026 (previously with Sesame). Agent work has free limits; when the limit is reached, work waits until it resets.
+- **AI development:** ChatGPT is the current AI development assistant; TER-AI originated with Sesame. Work may pause when the assistant or related services reach free usage limits.
 - **If free agent credits become too small:** training, new releases, demo updates and automatic issue replies may slow down or stop. If the free limit becomes too small to keep the project going, the project may close. The reason will be stated here.
 - **Other free services:** the repository, the demo site and the wiki are hosted free on GitHub (GitHub Pages), and optional model weights are downloaded from Hugging Face and other hosts. If their free terms change, the affected parts may stop working.
-- **Sources:** [Wabi](https://wabi.ai) for the assistant and its limits. Check there for the latest information, because plans may change after this notice was written.
 
 ## What happens when the project closes
 
