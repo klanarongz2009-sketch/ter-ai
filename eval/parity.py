@@ -338,13 +338,13 @@ def main():
 const fs = require('fs');
 const T = require(process.argv[1]);
 const m = JSON.parse(fs.readFileSync(process.argv[2], 'utf8'));
-const t = JSON.parse(fs.readFileSync(process.argv[3], 'utf8'));
+const t = {};
 const r = T.create(m, t);
 const items = JSON.parse(fs.readFileSync(0, 'utf8'));
 process.stdout.write(JSON.stringify(items.map(x => { const p = r.predict(x); return [p.intent, p.confidence, p.normalized]; })));
 """
     data = ROOT / 'src' / 'terai_router' / 'data'
-    res = subprocess.run(['node', '-e', js, str(ROOT / 'docs' / 'terai.js'), str(data / 'model.json'), str(data / 'typo_pairs.json')],
+    res = subprocess.run(['node', '-e', js, str(ROOT / 'docs' / 'terai.js'), str(data / 'model.json')],
                          input=json.dumps(items, ensure_ascii=False), capture_output=True, text=True, check=True)
     js_out = json.loads(res.stdout)
     intent_diff = norm_diff = 0

@@ -63,7 +63,7 @@ The repository version and the model versions are separate. MuML 1.0 was the fir
 |---|---|---|
 | TERAI1 | Chat model (beta): local Gemma 4 E2B writes replies, TER-AI rules are tools, reads images. Named TERAI1BETA in v0.16.0; renamed in v0.17.0 | v0.16.0 |
 | TERAI1SML | Unreleased prototype: small text-only Qwen2.5-0.5B-Instruct Q2_K; TER-AI rules are tools; does not read images. | - |
-| TER-AI intent router | Offline 15-intent classifier; v0.8.0 improves English name recall, random-number requests and arithmetic. | v0.7.0 |
+| TER-AI intent router | Offline 15-intent classifier; v0.9.0 adds balanced English coverage and an intent-level held-out set. | v0.7.0 |
 | MuML 1.0 | Note writer behind MuML 1.0 WA (trained network `muml-1.0-net` since v0.15.0). **Deprecated, end of service 2027-01-10.** | v0.12.0 |
 | MUML 1.0 HIQ | Text-to-music audio. **Deprecated, end of service 2027-01-10.** | v0.13.0 |
 | Temmo 1.0 | Small indie game maker (prototype, not released). **Deprecated, end of service 2027-01-10.** | - |
@@ -71,7 +71,7 @@ The repository version and the model versions are separate. MuML 1.0 was the fir
 
 `terai --version` prints both, for example `terai-router 0.19.0 / model TERAI1`, and `terai models` lists every model id. The rule lives in `src/terai_router/versions.py`; a new version of one model changes only its own row there. Model ids keep their spelling; the one exception is the v0.17.0 rename of TERAI1BETA to TERAI1 ("beta" is its status, not part of its name). `--brain terai1beta` and `--engine terai1beta` still work and print a deprecation notice. TERAI1SML is currently an unreleased prototype on `main`; it is not included in v0.18.0. After installing the current source, select it with `terai chat --brain terai1sml`; install its text-only weights with `terai chat --brain terai1sml --setup`.
 
-The current intent-router model is v0.8.0. It adds focused English training data for name recall, random-number requests and arithmetic; its separate English evaluation set is in `eval/intent_en_v08.json`. The model scores 124/124 on the frozen v0.7 test set, 112/112 on its held-out set, and 30/30 on the English set; the English score is an internal evaluation, not an independent benchmark. Reproduce training with `python training/train.py --data train_v07_strict.json --extra-data train_v08_en.json --version 0.8.0`.
+The current intent-router model is v0.9.0. It adds English training examples for all 15 intents and a balanced set of 10 held-out examples per intent in `eval/intent_en_v09.json`; v0.8's targeted English set remains as a regression test. It scores 148/150 on the v0.9 English set, at least 9/10 for every intent, and 29/31 on v0.8's English regression set; the frozen Thai sets remain 124/124 and 112/112. These are internal evaluations, not independent benchmarks. Reproduce training with `python training/train.py --data train_v07_strict.json --extra-data train_v08_en.json --extra-data train_v09_en.json --l2 3e-5 --english-weight 100 --v08-en-weight 15 --version 0.9.0`.
 
 ## Why the name
 

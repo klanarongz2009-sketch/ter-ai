@@ -83,6 +83,15 @@ def test_english_v08_regression(model):
     assert sum(model.predict(text)['intent'] == intent for text, intent in items) / len(items) >= 0.9
 
 
+def test_english_v09_balanced_regression(model):
+    sets = json.load(open(os.path.join(REPO, 'eval', 'intent_en_v09.json'), encoding='utf-8'))
+    assert set(sets) == set(model.classes)
+    for intent, items in sets.items():
+        assert len(items) == 10
+        correct = sum(model.predict(text)['intent'] == label for text, label in items)
+        assert correct >= 9, f'{intent}: {correct}/10'
+
+
 @pytest.mark.parametrize('text,intent', [
     ('what is my name', 'get_name'),
     ('do you know my name', 'get_name'),
