@@ -6,7 +6,7 @@ Weights are quantized to int8 with one global scale; inference uses the quantize
 Model selection uses a 10% validation split of the training rows, never the eval sets.
 
 usage: python training/train.py [--l2 1e-4] [--min-count 2] [--data FILE]
-                                [--extra-data FILE] [--version VERSION]
+                                [--extra-data FILE ...] [--version VERSION]
 """
 import argparse
 import base64
@@ -36,8 +36,10 @@ def build(rows, vocab):
     return sparse.csr_matrix((np.ones(len(ind)), ind, ptr), shape=(len(rows), len(vocab)))
 
 
-def fit(X, y, k, l2):
+def fit(X, y, k, l2, sample_weight=None):
     n, d = X.shape
+    sample_weight = np.ones(n) if sample_weight is None else np.asarray(sample_weight)
+    weight_sum = sample_weight.sum()
     Y = np.zeros((n, k))
     Y[np.arange(n), y] = 1
 
@@ -48,8 +50,9 @@ def fit(X, y, k, l2):
         Z -= Z.max(1, keepdims=True)
         P = np.exp(Z)
         P /= P.sum(1, keepdims=True)
-        loss = -np.log(P[Y > 0] + 1e-12).mean() + 0.5 * l2 * (W * W).sum()
-        G = (P - Y) / n
+        loss = -(sample_weight * np.log(P[np.arange(n), y] + 1e-12)).sum() / weight_sum
+        loss += 0.5 * l2 * (W * W).sum()
+        G = (P - Y) * sample_weight[:, None] / weight_sum
         gW = X.T @ G + l2 * W
         return loss, np.concatenate([gW.ravel(), G.sum(0)])
 
@@ -62,12 +65,24 @@ def main():
     ap.add_argument('--l2', type=float, default=None, help='skip the search and use this value')
     ap.add_argument('--min-count', type=int, default=2)
     ap.add_argument('--data', default='train_v07.json', help='rows file inside training/')
-    ap.add_argument('--extra-data', help='optional second rows file inside training/')
+    ap.add_argument('--extra-data', action='append', default=[],
+                    help='additional rows file inside training/; may be repeated')
+    ap.add_argument('--english-weight', type=float, default=1.0,
+                    help='loss multiplier for rows whose source ends in _en')
+    ap.add_argument('--v08-en-weight', type=float, default=1.0,
+                    help='additional loss multiplier for v08_en rows')
     ap.add_argument('--version', default='0.7.0', help='model version to write')
     a = ap.parse_args()
+    if a.english_weight <= 0 or a.v08_en_weight <= 0:
+        ap.error('training weights must be greater than zero')
     data = json.load(open(os.path.join(HERE, a.data), encoding='utf-8'))['rows']
-    if a.extra_data:
-        data += json.load(open(os.path.join(HERE, a.extra_data), encoding='utf-8'))['rows']
+    for extra_data in a.extra_data:
+        data += json.load(open(os.path.join(HERE, extra_data), encoding='utf-8'))['rows']
+    sample_weight = np.array([
+        a.english_weight * (a.v08_en_weight if source == 'v08_en' else 1.0)
+        if source.endswith('_en') else 1.0
+        for _, _, source in data
+    ])
     classes = sorted({y for _, y, _ in data})
     cid = {c: i for i, c in enumerate(classes)}
     cnt = {}
@@ -88,14 +103,15 @@ def main():
         va, tr = np.array(idx[:cut]), np.array(idx[cut:])
         best = None
         for cand in (3e-5, 1e-4, 3e-4):
-            W, b = fit(X[tr], y[tr], len(classes), cand)
-            acc = ((X[va] @ W + b).argmax(1) == y[va]).mean()
+            W, b = fit(X[tr], y[tr], len(classes), cand, sample_weight[tr])
+            correct = (X[va] @ W + b).argmax(1) == y[va]
+            acc = np.average(correct, weights=sample_weight[va])
             print(f'l2={cand:g} val_acc={acc:.4f}', flush=True)
             if best is None or acc > best[0]:
                 best = (acc, cand)
         l2 = best[1]
     t = time.time()
-    W, b = fit(X, y, len(classes), l2)
+    W, b = fit(X, y, len(classes), l2, sample_weight)
     print(f'final fit l2={l2:g} {time.time() - t:.1f}s', flush=True)
 
     # drop features whose weights all quantize to 0, then int8
@@ -105,7 +121,8 @@ def main():
     Q = Q[keep]
     model = {
         'meta': {'name': 'TER-AI intent router', 'version': a.version, 'trained_rows': int(X.shape[0]),
-                 'l2': l2, 'min_count': a.min_count, 'features_before_prune': int(X.shape[1]),
+                 'l2': l2, 'min_count': a.min_count, 'english_weight': a.english_weight,
+                 'v08_en_weight': a.v08_en_weight, 'features_before_prune': int(X.shape[1]),
                  'features': int(len(keep))},
         'classes': classes, 'features': CFG, 'scale': scale,
         'bias': [round(float(v), 6) for v in b],
