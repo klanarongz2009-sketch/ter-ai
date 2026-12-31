@@ -6,6 +6,7 @@
     ["what is my user name here", "get_name"],
     ["identify me by the name I chose", "get_name"],
     ["repeat my given name please", "get_name"],
+    ["what is the label you use for me", "get_name"],
     ["what nickname did I choose for myself", "get_name"],
     ["what was my chosen display name", "get_name"],
     ["which personal name did I provide earlier", "get_name"],
