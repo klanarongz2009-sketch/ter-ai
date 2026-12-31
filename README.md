@@ -38,7 +38,7 @@ LM Studio presets for the five TER-AI models (TERAI1, TERAI11, TERAI1SML, intent
 
 > **Project notice:** TER-AI is an indie project and may pause or close with little warning. Read the [project notice](PROJECT_NOTICE.md).
 
-> **AI assistant:** Developed with Wabi as main assistant since Dec 2026 (previously with Sesame).
+> **AI development:** Made with ChatGPT; the project originated with Sesame.
 
 ## Deprecation notice
 
