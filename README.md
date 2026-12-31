@@ -671,6 +671,7 @@ Planned:
 
 - The repository's 1.0 criteria are unchanged by the model id TERAI1; the repository stays 0.X.Y until they are met. MuML 1.0, MUML 1.0 HIQ and Temmo 1.0 are no longer part of them (see Ending).
 - v1.0 will add more languages, starting with English, each with its own training data, frozen test set and a 90% accuracy bar.
+- The v1.0 web chat targets `https://terai.eu.org`; domain approval is no longer a separate roadmap gate. Before switching the live demo, verify that the domain is active, its DNS resolves to GitHub Pages, and the Pages custom-domain configuration is working.
 - TER-AI 2.9 Qwen fine-tuning is an investigation proposal, not an implementation or release commitment; see [the model roadmap](docs/TERAI2.9_ROADMAP.md).
 
 In progress (not released):
