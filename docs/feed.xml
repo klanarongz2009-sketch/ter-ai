@@ -7,12 +7,22 @@
 <description>TER-AI: Thai-first offline AI toolkit by Bogus. Thai intent routing, local-model chat and image input, Thai speech, SVG images, browser music writing and the Temmo game-making prototype. Latest release v0.19.0 under the MIT License.</description>
 <language>th</language>
 <generator>Wabi (code-generated feed)</generator>
-<lastBuildDate>Thu, 31 Dec 2026 12:27:38 +0700</lastBuildDate>
+<lastBuildDate>Sat, 02 Jan 2027 10:14:20 +0700</lastBuildDate>
 <itunes:author>Bogus</itunes:author>
 <itunes:owner><itunes:name>Bogus</itunes:name><itunes:email>klanarongz2009@gmail.com</itunes:email></itunes:owner>
 <itunes:image href="https://klanarongz2009-sketch.github.io/ter-ai/podcast/artwork.png"/>
 <itunes:category text="Technology"/>
 <itunes:explicit>false</itunes:explicit>
+<item>
+<title>ภาพจากโค้ด — SANKPUP ใน v0.11.0</title>
+<description>ตอนที่ห้าย้อนกลับไปรุ่นศูนย์จุดหนึ่งจุดหนึ่ง ออกเมื่อวันที่ 21 ตุลาคม 2026 ซึ่งเพิ่ม SANKPUP ขั้นตอนสร้างภาพในเครื่องทั้งหมด: โมเดลเขียนภาพเป็นโค้ด SVG ผ่านตัวกรองความปลอดภัยที่ยอมให้เฉพาะส่วนวาดภาพพื้นฐาน แล้วแปลงเป็นไฟล์ PNG หรือ JPG โดยใช้ Gemma 4 บน CPU ไม่ต้องใช้คลาวด์ บัญชี หรือคีย์ พร้อมตัวสร้างภาพออฟไลน์เป็นทางสำรอง และบันทึกท้ายรายการระบุว่า SANKPUP จะหมดบริการวันที่ 10 มกราคม 2027</description>
+<link>https://github.com/klanarongz2009-sketch/ter-ai</link>
+<guid isPermaLink="false">terai-podcast-episode-05-2027-01-02</guid>
+<pubDate>Sat, 02 Jan 2027 10:14:20 +0700</pubDate>
+<enclosure url="https://klanarongz2009-sketch.github.io/ter-ai/podcast/episode-05-sankpup.mp3" length="2357648" type="audio/mpeg"/>
+<itunes:duration>03:16</itunes:duration>
+<itunes:explicit>false</itunes:explicit>
+</item>
 <item>
 <title>เสียงไทยเครื่องแรก — TTH ใน v0.10.0</title>
 <description>ตอนที่สี่ย้อนกลับไปรุ่นศูนย์จุดหนึ่งจุดศูนย์ ซึ่งเพิ่มทีทีเอชให้เทอร์เอไอพูดภาษาไทยได้ครั้งแรกผ่านคำสั่งแปลงข้อความเป็นไฟล์เสียง โหมดพูดในแชต และสวิตช์ในเดโมเว็บ เบื้องหลังคือส่วนจัดรูปแบบภาษาไทยและเครื่องยนต์เสียงในเครื่อง พร้อมทางสำรองออนไลน์ที่ส่งข้อความออกไป และบันทึกท้ายรายการระบุว่าทีทีเอชหมดบริการเมื่อวันที่ 30 พฤศจิกายน 2026</description>
